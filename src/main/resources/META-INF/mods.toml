@@ -1,0 +1,38 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="dmzgodmentors"
+version="1.0.0"
+displayName="DMZ God Mentors"
+authors="NiferX"
+description='''Invite les mentors Saiyans au rituel du Super Saiyan God, et ajoute Goten enfant dans la maison de Goku.'''
+
+[[dependencies.dmzgodmentors]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.dmzgodmentors]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.dmzgodmentors]]
+    modId="geckolib"
+    mandatory=true
+    versionRange="[4.8,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.dmzgodmentors]]
+    modId="dragonminez"
+    mandatory=true
+    versionRange="[2.2.1,)"
+    ordering="AFTER"
+    side="BOTH"

@@ -1,0 +1,11 @@
+{
+  "structure": "dragonminez:goku_house",
+  "npcs": [
+    {
+      "id": "npc_goten_kid",
+      "entity": "dmzgodmentors:master_goten_kid",
+      "pos": [64.5, 5.0, 48.5],
+      "yaw": 90.0
+    }
+  ]
+}
