@@ -12,7 +12,14 @@ public final class BlueFormInstaller {
     }
 
     public static void install() {
-        Path directory = FMLPaths.CONFIGDIR.get().resolve("dragonminez").resolve("races").resolve("saiyan").resolve("forms");
+        installRace("saiyan");
+        if (HalfSaiyanCompat.installed()) {
+            installRace(HalfSaiyanCompat.RACE_ID);
+        }
+    }
+
+    private static void installRace(String race) {
+        Path directory = FMLPaths.CONFIGDIR.get().resolve("dragonminez").resolve("races").resolve(race).resolve("forms");
         write(directory.resolve("ssjblue.json"), "/data/dmzgodmentors/forms/ssjblue.json", "\"formType\": \"superforms\"");
         write(directory.resolve("ssjgod.json"), "/data/dmzgodmentors/forms/ssjgod.json", "\"groupName\": \"ssjgod\"");
     }

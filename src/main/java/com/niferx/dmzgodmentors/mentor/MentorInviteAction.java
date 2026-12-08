@@ -1,7 +1,6 @@
 package com.niferx.dmzgodmentors.mentor;
 
 import com.dragonminez.common.stats.StatsData;
-import com.dragonminez.common.util.GodRitualHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -25,8 +24,8 @@ public final class MentorInviteAction {
             return;
         }
         StatsData data = StatsAccess.get(player);
-        if (data == null || !GodRitualHelper.isSaiyan(data)) {
-            player.displayClientMessage(Component.translatable("message.dmzgodmentors.not_saiyan"), true);
+        if (data == null || !HalfSaiyanCompat.eligible(data)) {
+            player.displayClientMessage(HalfSaiyanCompat.rejection(), true);
             return;
         }
         var missingForms = FormGate.missing(data);

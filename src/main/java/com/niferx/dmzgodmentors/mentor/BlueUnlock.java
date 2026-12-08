@@ -2,7 +2,6 @@ package com.niferx.dmzgodmentors.mentor;
 
 import com.dragonminez.common.stats.StatsData;
 import com.dragonminez.common.stats.skills.Skill;
-import com.dragonminez.common.util.GodRitualHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -16,7 +15,7 @@ public final class BlueUnlock {
 
     public static void tick(ServerPlayer player) {
         StatsData data = StatsAccess.get(player);
-        if (data == null || data.getCharacter() == null || !GodRitualHelper.isSaiyan(data)) {
+        if (data == null || data.getCharacter() == null || !HalfSaiyanCompat.eligible(data)) {
             return;
         }
         double mastery = data.getCharacter().getFormMasteries().getMastery("godritual", "supersaiyangodritual");

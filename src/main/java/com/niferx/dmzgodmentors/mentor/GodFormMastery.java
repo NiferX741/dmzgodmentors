@@ -1,6 +1,8 @@
 package com.niferx.dmzgodmentors.mentor;
 
+import com.dragonminez.common.config.ConfigManager;
 import com.dragonminez.common.config.FormConfig;
+import com.dragonminez.common.config.GeneralServerConfig;
 import com.dragonminez.common.util.GodRitualHelper;
 
 public final class GodFormMastery {
@@ -8,7 +10,21 @@ public final class GodFormMastery {
     }
 
     public static void ensure() {
-        FormConfig.FormData form = GodRitualHelper.formData();
+        patch(GodRitualHelper.formData());
+        if (!HalfSaiyanCompat.installed()) {
+            return;
+        }
+        GeneralServerConfig.GodRitualConfig config = GodRitualHelper.config();
+        if (config == null) {
+            return;
+        }
+        FormConfig group = ConfigManager.getFormGroup(HalfSaiyanCompat.RACE_ID, config.getGroupName());
+        if (group != null) {
+            patch(group.getForm(config.getFormName()));
+        }
+    }
+
+    private static void patch(FormConfig.FormData form) {
         if (form == null) {
             return;
         }

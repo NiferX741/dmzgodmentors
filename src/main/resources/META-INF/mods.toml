@@ -36,3 +36,10 @@ description='''Invite les mentors Saiyans au rituel du Super Saiyan God, et ajou
     versionRange="[2.2.1,)"
     ordering="AFTER"
     side="BOTH"
+
+[[dependencies.dmzgodmentors]]
+    modId="dmzhalfsaiyan"
+    mandatory=false
+    versionRange="[1.0.0,)"
+    ordering="AFTER"
+    side="BOTH"

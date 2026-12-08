@@ -13,6 +13,7 @@
   "form.dmzgodmentors.supersaiyan2": "Super Saiyan 2",
   "form.dmzgodmentors.supersaiyan3": "Super Saiyan 3",
   "message.dmzgodmentors.not_saiyan": "Seul un Saiyan peut appeler les mentors pour ce rituel.",
+  "message.dmzgodmentors.not_saiyan_half": "Seul un Saiyan ou un Demi-Saiyan peut appeler les mentors pour ce rituel.",
   "message.dmzgodmentors.need_forms": "Obtiens d'abord toutes les formes classiques (jusqu'au Super Saiyan 3) :",
   "message.dmzgodmentors.invited": "%s participera au rituel du Super Saiyan God (%s/%s).",
   "message.dmzgodmentors.uninvited": "%s n'est plus invité.",

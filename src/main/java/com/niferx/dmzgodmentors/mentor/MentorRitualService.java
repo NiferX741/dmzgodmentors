@@ -165,8 +165,8 @@ public final class MentorRitualService {
     }
 
     private static Component problem(ServerPlayer player, StatsData data, GeneralServerConfig.GodRitualConfig cfg, boolean solo) {
-        if (!GodRitualHelper.isSaiyan(data)) {
-            return Component.translatable("message.dmzgodmentors.not_saiyan");
+        if (!HalfSaiyanCompat.eligible(data)) {
+            return HalfSaiyanCompat.rejection();
         }
         List<Component> forms = FormGate.missing(data);
         if (!forms.isEmpty()) {

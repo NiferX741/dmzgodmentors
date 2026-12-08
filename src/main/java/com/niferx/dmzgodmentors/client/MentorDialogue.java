@@ -3,8 +3,8 @@ package com.niferx.dmzgodmentors.client;
 import com.dragonminez.client.events.DMZClientEvent;
 import com.dragonminez.client.gui.dialogue.DialogueOption;
 import com.dragonminez.common.stats.StatsData;
-import com.dragonminez.common.util.GodRitualHelper;
 import com.niferx.dmzgodmentors.DmzGodMentorsMod;
+import com.niferx.dmzgodmentors.mentor.HalfSaiyanCompat;
 import com.niferx.dmzgodmentors.mentor.FormGate;
 import com.niferx.dmzgodmentors.mentor.SaiyanMentors;
 import com.niferx.dmzgodmentors.network.InviteMentorC2S;
@@ -30,8 +30,8 @@ public final class MentorDialogue {
                 Component.translatable("gui.dmzgodmentors.invite_ritual"),
                 () -> ModNetwork.CHANNEL.sendToServer(new InviteMentorC2S(event.getNpcId())));
         StatsData stats = event.getStats();
-        if (stats == null || !GodRitualHelper.isSaiyan(stats)) {
-            option = option.locked(Component.translatable("message.dmzgodmentors.not_saiyan"), List.of());
+        if (stats == null || !HalfSaiyanCompat.eligible(stats)) {
+            option = option.locked(HalfSaiyanCompat.rejection(), List.of());
         } else {
             var missing = FormGate.missing(stats);
             if (!missing.isEmpty()) {
